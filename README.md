@@ -7,6 +7,7 @@ Local Docker development uses this one project for both apps: the AlpineCraft po
 | Path | Role |
 |------|------|
 | [`apps/portfolio/`](./apps/portfolio/) | AlpineCraft landing site |
+| [PDF to EPUB converter](https://github.com/dayvee09/pdftoepubconverter) | Browser PDF to EPUB converter |
 | [`apps/monvino/client/`](./apps/monvino/client/) | React frontend (`homepage`: `/monvino`) |
 | [`apps/monvino/api-php/`](./apps/monvino/api-php/) | REST API |
 | [`apps/monvino/database/`](./apps/monvino/database/) | Starter SQL |

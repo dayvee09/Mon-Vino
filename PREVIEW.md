@@ -78,7 +78,28 @@ cd apps/monvino/client && npm run build
 
 Open [http://localhost/monvino-static/](http://localhost/monvino-static/).
 
+## PDF to EPUB converter
+
+Source: [dayvee09/pdftoepubconverter](https://github.com/dayvee09/pdftoepubconverter). In this workspace it also lives at `apps/pdftoepubconverter/`.
+
+Install once:
+
+```bash
+cd apps/pdftoepubconverter && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
+Start the converter:
+
+```bash
+cd apps/pdftoepubconverter && .venv/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8090
+```
+
+Open [http://localhost:8090/](http://localhost:8090/).
+
+Scanned PDFs need Tesseract (`tesseract-ocr`, plus English and French language packs).
+
 ## Stop preview servers
 
 - Portfolio static server: `Ctrl+C` in that terminal
 - CRA: `Ctrl+C` in the `npm start` terminal
+- PDF to EPUB converter: `Ctrl+C` in the uvicorn terminal

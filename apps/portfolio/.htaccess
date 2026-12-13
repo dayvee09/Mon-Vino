@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# PDF to EPUB converter. The UI uses root paths /api and /static.
+RewriteRule ^converter/?$ http://127.0.0.1:8090/ [P,L]
+RewriteRule ^api/(.*)$ http://127.0.0.1:8090/api/$1 [P,L,QSA]
+RewriteRule ^static/(.*)$ http://127.0.0.1:8090/static/$1 [P,L,QSA]

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="AlpineCraft — Mon Vino cellar app." />
+    <meta name="description" content="AlpineCraft — Mon Vino cellar app and PDF to EPUB converter." />
     <meta name="theme-color" content="#0c1210" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style/main.css" />
+    <link rel="stylesheet" href="style/main.css?v=intro1" />
     <title>AlpineCraft</title>
   </head>
   <body>
@@ -27,8 +27,12 @@
 
         <div class="hero__content">
           <h1 class="hero__brand" id="brand">AlpineCraft</h1>
+          <p class="hero__intro">
+            I’m David Deschênes, a full-stack web developer. I build and maintain web applications, including projects that use AI tools and retrieval systems.
+          </p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="/monvino/">See Mon Vino</a>
+            <a class="btn btn--ghost" href="/monvino/">See Mon Vino</a>
+            <a class="btn btn--ghost" href="/converter/">PDF to EPUB</a>
           </div>
         </div>
       </section>
@@ -53,6 +57,22 @@
                 <span aria-hidden="true"> →</span>
               </a>
             </li>
+            <li class="project reveal">
+              <div class="project__meta">
+                <span class="project__status">Live</span>
+              </div>
+              <h2 class="project__name">PDF to EPUB</h2>
+              <p class="project__blurb">Turn a PDF book into a reflowable EPUB.</p>
+              <ul class="project__stack" aria-label="Stack">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>EPUB</li>
+              </ul>
+              <a class="project__link" href="/converter/">
+                Open app
+                <span aria-hidden="true"> →</span>
+              </a>
+            </li>
           </ul>
         </div>
       </section>
@@ -65,6 +85,8 @@
             <a href="https://alpinecraft.cc">alpinecraft.cc</a>
             <span aria-hidden="true"> · </span>
             <a href="/monvino/">Mon Vino</a>
+            <span aria-hidden="true"> · </span>
+            <a href="/converter/">PDF to EPUB</a>
           </p>
         </div>
       </footer>
