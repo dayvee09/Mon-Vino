@@ -366,6 +366,9 @@
     width: 100%;
   }
 
+  // Keep form controls from hugging the card on every breakpoint.
+  --amplify-components-authenticator-form-padding: 1.15rem 1.15rem 1.35rem;
+
   .Authenticator__brand {
     align-items: center;
     display: flex;
@@ -399,10 +402,13 @@
     box-sizing: border-box;
   }
 
-  form[data-amplify-form],
+  form[data-amplify-form] {
+    padding: 1.15rem 1.15rem 1.35rem;
+  }
+
   .amplify-tabs {
-    padding-left: 1.1rem;
-    padding-right: 1.1rem;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   // Phones: edge-to-edge auth card. Tablets+ keep a centered panel.
@@ -436,7 +442,12 @@
       width: 200px;
     }
 
-    form[data-amplify-form],
+    --amplify-components-authenticator-form-padding: 1.25rem 1.6rem 1.55rem;
+
+    form[data-amplify-form] {
+      padding: 1.25rem 1.6rem 1.55rem;
+    }
+
     .amplify-tabs {
       padding-left: 0;
       padding-right: 0;
@@ -487,6 +498,175 @@
         background-color: #fff;
         border-color: #f1ab50;
       }
+    }
+  }
+
+  // Desktop: a narrower card, inset controls, and a quieter tab switch.
+  @media only screen and (min-width: 768px) {
+    padding: 42px 1.5rem 52px;
+
+    [data-amplify-container] {
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.38));
+      max-width: 420px;
+      padding-bottom: 32px;
+    }
+
+    [data-amplify-router] {
+      border: 1px solid rgba(243, 245, 235, 0.16);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .LocalAdminLogin {
+      border: 1px solid rgba(243, 245, 235, 0.16);
+      border-radius: 0 0 16px 16px;
+      border-top-color: rgba(21, 36, 64, 0.1);
+    }
+
+    .Authenticator__brand {
+      gap: 16px;
+      padding: 6px 0 26px;
+    }
+
+    .logo {
+      width: 184px;
+    }
+
+    .amplify-tabs {
+      display: block;
+      padding: 1.2rem 0 0;
+    }
+
+    [data-amplify-router] > :not(.amplify-tabs) {
+      padding-top: 0.35rem;
+    }
+
+    .amplify-heading {
+      color: #152440;
+      font-family: Alata, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    .amplify-tabs__list {
+      background-color: rgba(21, 36, 64, 0.06);
+      border: 0;
+      border-radius: 10px;
+      box-shadow: none;
+      gap: 4px;
+      margin-left: 1.85rem;
+      margin-right: 1.85rem;
+      padding: 4px;
+    }
+
+    .amplify-tabs__item,
+    .amplify-tabs-item {
+      background-color: transparent;
+      border: 0;
+      border-radius: 8px;
+      color: #152440;
+      font-family: Alata, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      min-height: 40px;
+      padding: 0.55rem 0.75rem;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.55);
+        color: #152440;
+      }
+    }
+
+    .amplify-tabs__item--active,
+    button[data-state="active"] {
+      background-color: #fff;
+      border: 0;
+      border-top: 0;
+      box-shadow: 0 1px 6px rgba(21, 36, 64, 0.12);
+      color: #cc4240;
+    }
+
+    button[data-state="inactive"] {
+      background-color: transparent;
+    }
+
+    --amplify-components-authenticator-form-padding: 1.2rem 1.85rem 1.65rem;
+
+    form[data-amplify-form] {
+      padding: 1.2rem 1.85rem 1.65rem;
+    }
+
+    .federated-sign-in-container {
+      gap: 0.65rem;
+      padding-bottom: 0.35rem !important;
+    }
+
+    .federated-sign-in-button {
+      font-family: Raleway, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      gap: 0.7rem !important;
+      justify-content: center;
+      letter-spacing: 0.01em;
+      min-height: 44px;
+    }
+
+    .federated-sign-in-icon {
+      height: 18px;
+      width: 18px;
+    }
+
+    .amplify-divider--horizontal {
+      color: rgba(21, 36, 64, 0.45);
+      font-family: Raleway, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      margin: 0.35rem 0 0.55rem;
+      text-transform: lowercase;
+    }
+
+    .amplify-flex[style*="flex-direction: column"] {
+      gap: 0.7rem;
+    }
+
+    .amplify-passwordfield .amplify-field-group {
+      gap: 0;
+    }
+
+    .amplify-passwordfield .amplify-input {
+      border-radius: 8px 0 0 8px;
+      border-right-width: 0;
+    }
+
+    .amplify-passwordfield .amplify-field-group__outer-end .amplify-button:not(.amplify-button--primary):not(.amplify-button--link),
+    .amplify-passwordfield .amplify-field-group__outer-end button {
+      background-color: #fff;
+      border: 1.5px solid rgba(21, 36, 64, 0.28);
+      border-left-width: 0;
+      border-radius: 0 8px 8px 0;
+      color: #152440;
+      min-height: 48px;
+      min-width: 48px;
+
+      &:hover {
+        background-color: #fff;
+        border-color: rgba(21, 36, 64, 0.45);
+      }
+    }
+
+    .amplify-button--primary {
+      letter-spacing: 0.08em;
+      min-height: 46px;
+    }
+
+    .amplify-button--link {
+      font-family: Raleway, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    [data-amplify-footer] {
+      padding-top: 0.15rem;
     }
   }
 

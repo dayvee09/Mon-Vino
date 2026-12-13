@@ -15,6 +15,11 @@
     padding: 1.15rem 1.75rem 1.45rem;
   }
 
+  @media only screen and (min-width: 768px) {
+    border-radius: 0 0 16px 16px;
+    padding: 1.15rem 1.85rem 1.4rem;
+  }
+
   &--collapsed {
     text-align: center;
   }
