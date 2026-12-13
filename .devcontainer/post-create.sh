@@ -27,5 +27,8 @@ fi
 
 mkdir -p .devcontainer/www
 
+bash .devcontainer/ensure-node-modules.sh
+bash .devcontainer/configure-client-env.sh
+
 cd apps/monvino/client
 npm install

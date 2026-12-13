@@ -24,8 +24,6 @@
     "BROWSER": "none",
     "HOST": "0.0.0.0",
     "WDS_SOCKET_PORT": "0",
-    "CHOKIDAR_USEPOLLING": "true",
-    "WATCHPACK_POLLING": "true",
     "DB_HOST": "db",
     "DB_NAME": "pw2",
     "DB_USER": "monvino"
@@ -36,7 +34,23 @@
         "dbaeumer.vscode-eslint",
         "bmewburn.vscode-intelephense-client",
         "xdebug.php-debug"
-      ]
+      ],
+      "settings": {
+        "files.watcherExclude": {
+          "**/.git/objects/**": true,
+          "**/.git/subtree-cache/**": true,
+          "**/node_modules/**": true,
+          "**/build/**": true,
+          "**/dist/**": true,
+          "**/target/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/build": true,
+          "**/dist": true,
+          "**/target": true
+        }
+      }
     }
   }
 }

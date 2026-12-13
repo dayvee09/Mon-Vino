@@ -1,11 +1,12 @@
-# Mon Vino
+# AlpineCraft
 
-Wine cellar web app (React + PHP API + Cognito).
+Local Docker development uses this one project for both apps: the AlpineCraft portfolio site and Mon Vino (React + PHP API + Cognito).
 
 ## Layout
 
 | Path | Role |
 |------|------|
+| [`apps/portfolio/`](./apps/portfolio/) | AlpineCraft landing site |
 | [`apps/monvino/client/`](./apps/monvino/client/) | React frontend (`homepage`: `/monvino`) |
 | [`apps/monvino/api-php/`](./apps/monvino/api-php/) | REST API |
 | [`apps/monvino/database/`](./apps/monvino/database/) | Starter SQL |
@@ -17,11 +18,21 @@ Wine cellar web app (React + PHP API + Cognito).
 
 Requires **Node.js 20+** (see `.nvmrc`), or the **Dev Container**.
 
+On WSL, keep this working copy on the Linux filesystem (`~/alpinecraft`), not on a Windows drive such as `D:\`. From a WSL shell:
+
+```bash
+./scripts/use-wsl-workspace.sh
+```
+
+Then open that WSL folder and **Reopen in Container**. Inside the container, `node_modules` lives on a Docker volume so npm and CRA read Linux storage.
+
 ```bash
 ./scripts/dev-setup.sh
 cd apps/monvino/client && npm install && npm start
 # → http://localhost:3000/monvino/
 ```
+
+Preview commands for both apps: [`PREVIEW.md`](./PREVIEW.md).
 
 In the container, Apache on port **80** mirrors a nested deploy:
 
@@ -65,6 +76,7 @@ See **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
 | Script | Description |
 |--------|-------------|
 | `scripts/dev-setup.sh` | Local config (DB template, Git hooks) |
+| `scripts/use-wsl-workspace.sh` | Copy the working tree onto the WSL Linux filesystem |
 | `scripts/build-monvino.sh` | Build React + tarball |
 | `scripts/deploy.sh` | rsync to server via SSH agent |
 | `scripts/setup-git-hooks.sh` | Secret-blocking pre-commit hook |

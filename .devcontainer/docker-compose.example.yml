@@ -15,8 +15,10 @@ services:
       dockerfile: Dockerfile
     volumes:
       - ..:/workspaces/alpinecraft:cached
+      # Keep npm deps on Linux overlay storage instead of the workspace bind mount.
+      - monvino-client-node-modules:/workspaces/alpinecraft/apps/monvino/client/node_modules
     # Keep the container alive; Apache is started here and again on IDE attach (postStart).
-    command: bash -lc "sudo service apache2 start || true; exec sleep infinity"
+    command: bash -lc "bash /workspaces/alpinecraft/.devcontainer/ensure-node-modules.sh; sudo service apache2 start || true; exec sleep infinity"
     depends_on:
       db:
         condition: service_healthy
@@ -48,3 +50,4 @@ services:
 
 volumes:
   mysql-data:
+  monvino-client-node-modules:

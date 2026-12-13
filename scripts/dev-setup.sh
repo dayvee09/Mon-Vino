@@ -48,3 +48,12 @@ fi
 "$ROOT/scripts/setup-git-hooks.sh"
 
 echo "Dev setup complete."
+if grep -qiE 'microsoft|wsl' /proc/version 2>/dev/null && [ ! -f /.dockerenv ]; then
+  src_fs="$(findmnt -n -o FSTYPE -T "$ROOT" 2>/dev/null || true)"
+  case "$src_fs" in
+    9p|v9fs|drvfs|fuse.drvfs)
+      echo "This checkout is on a Windows drive (${src_fs}). For faster Docker I/O, run:"
+      echo "  $ROOT/scripts/use-wsl-workspace.sh"
+      ;;
+  esac
+fi

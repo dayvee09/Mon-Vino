@@ -2,6 +2,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+bash "$ROOT/.devcontainer/ensure-node-modules.sh"
+bash "$ROOT/.devcontainer/configure-client-env.sh"
 bash "$ROOT/.devcontainer/start-apache.sh"
 
 # Wait briefly for the nested API to answer (DB may still be warming up).
