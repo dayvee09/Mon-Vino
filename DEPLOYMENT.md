@@ -60,6 +60,8 @@ ssh-copy-id user@192.168.0.105
 ./scripts/deploy.sh
 ```
 
+Place the deploy private key in [`.deploy-keys/`](./.deploy-keys/) (gitignored), for example `.deploy-keys/monvino_deploy_ed25519`, then set `DEPLOY_SSH_KEY` in `deploy.env` to that path. This folder survives Dev Container recreates.
+
 Ou copiez le tarball manuellement sur le serveur et extrayez sous `/var/www/html/monvino/`.
 
 ### Config serveur
